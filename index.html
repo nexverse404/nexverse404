@@ -1,276 +1,270 @@
-<!DOCTYPE >
+<!DOCTYPE html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="mizu.its.moe | mizu.is-a.dev" />
-		<meta property="og:description" content="mizu.its.moe | mizu.is-a.dev" />
-		<meta property="og:title" content="Mizu" />
-		<meta property="og:image" content="" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="description" content="nexverse404 — Rust & Python tinkerer. Profile card." />
+		<meta name="author" content="nexverse404" />
+		<meta name="theme-color" content="#dbe9f6" />
+		<title>nexverse404</title>
+
+		<meta property="og:title" content="nexverse404" />
+		<meta property="og:description" content="Rust & Python tinkerer. Profile card." />
 		<meta property="og:type" content="website" />
-		<link rel="canonical" href="https://miyagawamizu.github.io/" />
-		<meta property="og:site_name" content="@MiyagawaMizu" />
-		<meta
-			name="keywords"
-			content="miyagawamizu,mizu, mizumiyagawa, miyagawa, miyagawa mizu" />
-		<meta
-			property="og:image"
-			content="https://cdn.discordapp.com/attachments/953841823338618900/1193970050365919292/tumblr_5d43d3aee5d6a0f535c75ebd4654a423_0a23ad45_1280.gif" />
+		<meta property="og:site_name" content="@nexverse404" />
+		<meta property="og:image" content="./preview.png" />
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="language" content="English" />
-		<meta name="author" content="MiyagawaMizu" />
-		<meta name="view-transition" content="same-origin" />
+		<link rel="icon" href="./public/mahiro_flex.ico" />
+
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Playpen+Sans&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400;500;700&display=swap"
 			rel="stylesheet" />
-		<link rel="icon" href="./public/mahiro_flex.ico" />
-		<link rel="stylesheet" href="./styles/style.css" />
-		<link
-			href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
-			rel="stylesheet"
-			crossorigin />
-		<title>MiyagawaMizu</title>
+		<!-- the backdrop is the first thing painted; start it early and let
+	     each screen size pull only the file it needs -->
+	<link rel="preload" as="image" href="./public/bg-1920.webp" media="(min-width: 641px)" />
+	<link rel="preload" as="image" href="./public/bg-mobile-1080.webp" media="(max-width: 640px)" />
+	<link rel="stylesheet" href="./styles/card.css" />
 	</head>
-	<body oncontextmenu="return true;">
-		<div class="container">
-			<div class="profile-border box-color">
-				<div class="profile box-color">
+	<body>
+		<main class="layout">
+			<!-- ───────────── LEFT COLUMN ───────────── -->
+			<aside class="col col-left">
+				<section class="card profile-card">
 					<div class="banner">
-						<img
-							loading="lazy"
-							id="banner-image"
-							src="./public/banner.webp"
-							alt="" />
+						<img src="./public/banner.webp" alt="" />
 					</div>
-					<div class="main-header">
-						<div class="image">
-							<div class="avatar">
-								<img
-									loading="lazy"
-									class="box-color"
-									id="avatar-image"
-									alt=""
-									aria-hidden="true"
-									src="./public/av.webp" />
-								<img
-									loading="lazy"
-									class="avatar-decoration"
-									src="./public/lumine_avatar_frame.webp"
-									alt="" />
-								<div class="status box-color tooltip">
-									<img
-										id="status-image"
-										src="./public/status/offline.svg"
-										alt="" />
-								</div>
-							</div>
-							<!-- </button> -->
-						</div>
-						<div class="badges box-color" id="badges">
-							<div class="badges-right">
-								<a class="tooltip" aria-label="HypeSquad Brilliance">
-									<img alt=" " src="./public/badges/hypesquad-brilliance.svg"
-								/></a>
-								<a class="tooltip" aria-label="Active Developer">
-									<img alt=" " src="./public/badges/active-developer.svg"
-								/></a>
-								<a class="tooltip" aria-label="Subscriber since Jan 26, 2023">
-									<img alt=" " src="./public/badges/nitro.svg"
-								/></a>
-								<a
-									class="tooltip"
-									aria-label="Originally known as MiyagawaMizu#0001">
-									<img alt=" " src="./public/badges/legacy-username.svg"
-								/></a>
-							</div>
-							<div class="badges-left"></div>
-							<!-- badges list-->
-							<!-- -->
-						</div>
-					</div>
-					<div class="card box-color">
-						<div class="name-box">
-							<span class="display-name">Mizu</span>
-							<button
-								class="id username"
-								id="textToCopy"
-								aria-label="Click to copy!"
-								onclick="copyToClipboard()"></button>
-							<span class="pronouns">Hà Thủy</span>
-							<div class="custom-status">
-								<img id="custom-status-emoji" />
-								<p class="custom-status-text"></p>
-							</div>
-						</div>
-						<div class="body">
-							<div class="content">
-								<div class="about-section">
-									<div class="title-body">ABOUT ME</div>
-									<!-- text -->
-									<span class="about-me"
-										>I'm Mizu🌸 from
-										<div class="flag">
-											<img
-												src="./public/icons/flag-for-flag-vietnam-svgrepo-com.svg" />
-										</div>
-										a Hikikomori plus NEET, and I enjoy playing video games 🎮,
-										watching anime, reading manga 🗾, and occasionally tinkering
-										with with random stuff 💻. I'm quite shy 👉👈, so it would
-										be really nice if you're the one who takes the initiative to
-										be friends with me (≩ᴗ≨).<br /><br />I'm currently the owner
-										👑 of a small
-										<a href="https://discord.com/" target="_blank"> Discord</a>
-										server called
-										<a
-											href="https://discord.com/invite/XCgDcusrNj"
-											target="_blank"
-											>N.E.E.T</a
-										>
-										and I hope you'll join and play some games with me on
-										<a
-											href="https://steamcommunity.com/id/MiyagawaMizu/"
-											target="_blank"
-											>Steam</a
-										>.</span
-									>
-									<!-- -->
-								</div>
-								<div class="title-body">ROLES</div>
-								<div class="roles-body">
-									<!-- roles list -->
-									<div class="rol rosepink">
-										<i class="fas fa-circle"></i>
-										<span>ニート</span>
-									</div>
-									<div class="rol softpink">
-										<i class="fas fa-circle"></i>
-										<span>Weeb Developer</span>
-									</div>
-									<div class="rol green">
-										<i class="fas fa-circle"></i>
-										<span>Gamer</span>
-									</div>
-									<div class="rol blue">
-										<i class="fas fa-circle"></i>
-										<span>ICTU Student</span>
-									</div>
-									<!-- -->
-								</div>
-								<div class="divider social-divider"></div>
-								<div class="title-body">CONNECTIONS</div>
 
-								<div class="socials">
-									<!-- social list -->
-									<div class="column">
-										<a
-											class="platform"
-											href="http://steamcommunity.com/id/MiyagawaMizu/"
-											rel="noreferrer noopener"
-											target="_blank">
-											<img
-												class="platform-icon"
-												alt=" "
-												aria-hidden="true"
-												src="./public/platforms/steam.svg" />
-											<div class="text-base platform-username">
-												MiyagawaMizu
-											</div>
-											<div>
-												<img
-													alt=" "
-													id="link"
-													aria-hidden="true"
-													src="./public/icons/link.svg"
-													class="connect" />
-											</div>
-										</a>
-										<a
-											class="platform"
-											href="http://"
-											rel="noreferrer noopener"
-											target="_blank">
-											<img
-												class="platform-icon"
-												alt=" "
-												aria-hidden="true"
-												src="./public/platforms/tiktok.svg" />
-											<div class="text-base platform-username">Mízù</div>
-											<div
-												href="http://fb.com/MiyagawaMizu/"
-												rel="noreferrer noopener"
-												target="_blank">
-												<img
-													alt=" "
-													id="link"
-													aria-hidden="true"
-													src="./public/icons/link.svg"
-													class="connect" />
-											</div>
-										</a>
-									</div>
-									<div class="column">
-										<a
-											class="platform"
-											href="https://github.com/MiyagawaMizu"
-											rel="noreferrer noopener"
-											target="_blank">
-											<img
-												class="platform-icon"
-												alt=" "
-												aria-hidden="true"
-												src="./public/platforms/github.svg" />
-											<div class="text-base platform-username">
-												MiyagawaMizu
-											</div>
-											<div>
-												<img
-													alt=" "
-													id="link"
-													aria-hidden="true"
-													src="./public/icons/link.svg"
-													class="connect" />
-											</div>
-										</a>
-										<a
-											class="platform"
-											href="https://discord.gg/FpWq76bMGA"
-											rel="noreferrer noopener"
-											target="_blank">
-											<img
-												class="platform-icon"
-												alt=" "
-												aria-hidden="true"
-												src="./public/platforms/discord.svg" />
-											<div class="text-base platform-username">
-												Discord Server
-											</div>
-											<div class="">
-												<img
-													alt=" "
-													id="link"
-													aria-hidden="true"
-													src="./public/icons/link.svg"
-													class="connect" />
-											</div>
-										</a>
-									</div>
-									<!-- -->
-								</div>
-								<div class="chat-container">
-									<input
-										type="text"
-										id="message-input"
-										placeholder="Message @Mizu" />
-								</div>
+					<div class="identity">
+						<div class="pfp-wrap">
+							<img
+								class="pfp"
+								id="avatar-image"
+								src="https://avatars.githubusercontent.com/u/308237607?v=4"
+								alt="nexverse404 avatar"
+								onerror="this.onerror=null;this.src='./public/av.webp'" />
+
+							<!-- status: icon when live, "?" when offline -->
+							<div class="status tooltip" id="status-box" aria-label="Offline">
+								<!-- src is filled in by presence.js only when a live
+								     state exists; otherwise the "?" stays put -->
+								<img id="status-image" class="status-image" alt="" hidden />
+								<span class="status-glyph" id="status-glyph"><img src="./public/status/question.svg" alt="" /></span>
 							</div>
 						</div>
+
+						<div class="names">
+							<h1 class="display-name">Nexus</h1>
+							<button
+								class="handle"
+								id="textToCopy"
+								type="button"
+								aria-label="Click to copy!"
+								onclick="copyToClipboard()">
+								@nexverse404
+							</button>
+						</div>
+
+						<div class="badges" id="badges">
+							<a class="tooltip b-rust" aria-label="Rustacean">
+								<img alt="" src="./public/badges/crab.svg" />
+							</a>
+							<a class="tooltip b-cat" aria-label="Cat person">
+								<img alt="" src="./public/badges/cat.svg" />
+							</a>
+							<a class="tooltip b-atheist" aria-label="Atheist">
+								<img alt="" src="./public/badges/atheist.svg" />
+							</a>
+							<a class="tooltip b-ace" aria-label="Asexual">
+								<img alt="" src="./public/badges/asexual.svg" />
+							</a>
+						</div>
+
+						<div class="flags">
+							<span class="flag tooltip" aria-label="United States">
+								<img alt="" src="./public/flags/us.svg" />
+							</span>
+							<span class="flag tooltip" aria-label="Bangladesh">
+								<img alt="" src="./public/flags/bd.svg" />
+							</span>
+						</div>
+						</div>
+				</section>
+
+				<section class="card contrib-card">
+					<h2 class="card-title">Recent GitHub contributions</h2>
+					<ol class="contrib-list" id="contributions">
+						<!-- server-rendered fallbacks, refreshed live from the GitHub API -->
+						<li class="contrib" data-date="2026-12-16T16:38:31Z">
+							<span class="kind kind-commit">commit</span>
+							<div class="contrib-body">
+								<a
+									class="contrib-title"
+									href="https://github.com/nexverse404/nexverse404/commit/b2cad90c088d418310939817aa315487ab82fe54"
+									target="_blank"
+									rel="noopener noreferrer"
+									>Update README.md</a
+								>
+								<span class="contrib-meta">
+									<span class="repo">nexverse404/nexverse404</span>
+									<span class="sha">b2cad90</span>
+									<span class="when">2d ago</span>
+								</span>
+							</div>
+						</li>
+						<li class="contrib" data-date="2026-12-15T16:28:32Z">
+							<span class="kind kind-pr">PR</span>
+							<div class="contrib-body">
+								<a
+									class="contrib-title"
+									href="https://github.com/Mrmayman/quantumlauncher/pull/242"
+									target="_blank"
+									rel="noopener noreferrer"
+									>fix: Ely.by login issues and clippy warnings</a
+								>
+								<span class="contrib-meta">
+									<span class="repo">Mrmayman/quantumlauncher</span>
+									<span class="sha">#242</span>
+									<span class="when">3d ago</span>
+								</span>
+							</div>
+						</li>
+						<li class="contrib" data-date="2026-12-15T16:07:31Z">
+							<span class="kind kind-commit">commit</span>
+							<div class="contrib-body">
+								<a
+									class="contrib-title"
+									href="https://github.com/OnionOrbit/rexeb/commit/9aaf273ef5239a6733feffce6336527e6a1da1c2"
+									target="_blank"
+									rel="noopener noreferrer"
+									>Update README with future plans and contributor info</a
+								>
+								<span class="contrib-meta">
+									<span class="repo">OnionOrbit/rexeb</span>
+									<span class="sha">9aaf273</span>
+									<span class="when">3d ago</span>
+								</span>
+							</div>
+						</li>
+					</ol>
+					<a
+						class="contrib-more"
+						href="https://github.com/nexverse404"
+						target="_blank"
+						rel="noopener noreferrer">
+						View profile on GitHub
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								d="M13.5 5.5 20 12l-6.5 6.5M20 12H4"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.8"
+								stroke-linecap="round"
+								stroke-linejoin="round" />
+						</svg>
+					</a>
+				</section>
+			</aside>
+
+			<!-- ───────────── RIGHT COLUMN ───────────── -->
+			<section class="col col-right">
+				<div class="card main-card">
+					<!-- i) stack -->
+					<div class="block block-row">
+						<h2 class="card-title">Stack</h2>
+						<div class="stack">
+							<span class="chip t-rust" title="Rust">
+								<i class="icon"></i>
+							</span>
+							<span class="chip t-python" title="Python">
+								<i class="icon"></i>
+							</span>
+							<span class="chip t-vite" title="Vite">
+								<i class="icon"></i>
+							</span>
+
+							<!-- HTML front & centre, CSS + JS fanned out behind it -->
+							<span class="cluster" role="img" aria-label="HTML, CSS and JavaScript">
+								<span class="chip fan css t-css" title="CSS"><i class="icon"></i></span>
+								<span class="chip fan js t-js" title="JavaScript"><i class="icon"></i></span>
+								<span class="chip front t-html" title="HTML"><i class="icon"></i></span>
+							</span>
+
+							<span class="chip t-node" title="Node.js">
+								<i class="icon"></i>
+							</span>
+						</div>
 					</div>
+
+					<div class="divider"></div>
+
+					<!-- ii) links -->
+					<div class="block block-row find-me">
+						<h2 class="card-title">Find me</h2>
+						<div class="socials" role="list" aria-label="Find me">
+							<a
+								class="social s-github tooltip"
+								role="listitem"
+								href="https://github.com/nexverse404"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="GitHub · @nexverse404">
+								<i class="icon"></i>
+							</a>
+
+							<a
+								class="social s-instagram tooltip"
+								role="listitem"
+								href="https://instagram.com/nexverse404"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="Instagram · @nexverse404">
+								<i class="icon"></i>
+							</a>
+
+							<a
+								class="social s-discord tooltip"
+								role="listitem"
+								href="https://discord.com/users/1515281742066614355"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="Discord · 1515281742066614355">
+								<i class="icon"></i>
+							</a>
+						</div>
+					</div>
+
+					<div class="divider"></div>
+
+					<!-- iii) about -->
+					<div class="block">
+						<h2 class="card-title">About me</h2>
+						<p class="lorem">
+							✧ hi — if you&#39;re expecting a bio, wrong place. tbh i don&#39;t even
+							know what i&#39;m writing here, just like you don&#39;t know why you&#39;re
+							reading this nonsense. lol
+						</p>
+						<p class="lorem about-flair">୨୧ ✧ =^.^= ✧ ୨୧</p>
+					</div>
+
+					<div class="divider"></div>
+
+					<!-- iv) footer -->
+					<footer class="footer">
+						<p class="powered">
+							powered by
+							<a href="https://www.nyan.cat/" target="_blank" rel="noopener noreferrer">Nya Kitten</a>
+							<span class="not-really">(not really)</span>
+						</p>
+						<p class="face" aria-label="happy cat face">&gt;.&lt;</p>
+					</footer>
 				</div>
-			</div>
-		</div>
-		<script async src="./scripts/script.js"></script>
-		<script defer src="./scripts/sub.js"></script>
+			</section>
+		</main>
+
+		<script defer src="./scripts/clipboard.js"></script>
+		<script defer src="./scripts/presence.js"></script>
+		<script defer src="./scripts/github.js"></script>
 	</body>
 </html>

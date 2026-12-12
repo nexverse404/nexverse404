@@ -1,0 +1,919 @@
+/* =========================================================
+   nexverse404 — profile card
+   ========================================================= */
+
+:root {
+	--ink: #16222c;
+	--ink-soft: #4a5b69;
+	--ink-faint: #7b8b98;
+	--line: rgba(22, 34, 44, 0.09);
+	--card: #f6fafd;
+	--card-edge: rgba(238, 246, 255, 0.85);
+	--shadow: 0 18px 45px -22px rgba(16, 38, 58, 0.45),
+		0 2px 6px rgba(16, 38, 58, 0.05);
+	--radius: 16px;
+	--gap: 18px;
+	/* surface sheen: a whisper of a gradient — tuned here, used everywhere */
+	--sheen-top: #f5faff;
+	--sheen-bottom: #eaf3fb;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+/* author `display` rules otherwise beat the UA's [hidden] { display:none },
+   which left the status icon and the "?" rendering on top of each other */
+[hidden] {
+	display: none !important;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+a,
+button {
+	-webkit-tap-highlight-color: transparent;
+	touch-action: manipulation;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	/* 100vh on a phone includes the collapsed URL bar, which fakes a scroll */
+	min-height: 100svh;
+	padding: 18px 18px;
+	/* keep content off the notch / rounded corners (viewport-fit=cover) */
+	padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+		max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	/* "safe" keeps the top of the card reachable on short viewports */
+	align-items: safe center;
+	font-family: "Playpen Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+	color: var(--ink);
+	background: #b9d3e8;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* wallpaper — fills the viewport, soft-baked into the file itself so no
+   runtime blur filter is needed (cheaper on slow / low-end devices) */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	/* pinning the layer to the *largest* viewport stops mobile browsers
+	   re-rasterising (and visibly softening) it every time the URL bar
+	   collapses or the finger scrolls */
+	min-height: 100lvh;
+	background-color: #101d28;
+	background-image: radial-gradient(
+			120% 92% at 50% 34%,
+			rgba(9, 20, 32, 0.2) 0%,
+			rgba(9, 20, 32, 0.62) 100%
+		),
+		url("../public/bg-1920.webp");
+	background-size: cover, cover;
+	background-position: center, center;
+	background-repeat: no-repeat, no-repeat;
+}
+
+/* ───────────── layout ───────────── */
+
+/* grid, not flex: a grid row is sized by its tallest item and every item
+   fills it, so both columns are *forced* to end on the same line */
+.layout {
+	width: 100%;
+	max-width: 1060px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: 336px minmax(0, 640px);
+	align-items: stretch;
+	justify-content: center;
+	gap: var(--gap);
+}
+
+.col {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gap);
+	min-width: 0;
+	min-height: 0;
+}
+
+.col-right {
+	display: flex;
+}
+
+.card {
+	position: relative;
+	border-radius: var(--radius);
+	/* translucent light glass — a touch more opaque than the dark
+	   contributions card so the hierarchy still reads light-over-dark */
+	background: linear-gradient(
+		180deg,
+		rgba(245, 250, 255, 0.88) 0%,
+		rgba(236, 246, 254, 0.855) 58%,
+		rgba(226, 239, 251, 0.82) 100%
+	);
+	border: 1px solid var(--card-edge);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.92),
+		var(--shadow);
+	-webkit-backdrop-filter: blur(16px) saturate(1.15);
+	backdrop-filter: blur(16px) saturate(1.15);
+}
+
+.card-title {
+	margin: 0 0 8px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--ink-faint);
+}
+
+.divider {
+	height: 1px;
+	margin: 13px 0;
+	background: var(--line);
+}
+
+/* ───────────── profile card ───────────── */
+
+.profile-card {
+	overflow: hidden;
+	flex: 0 0 auto;
+}
+
+.banner {
+	height: 84px;
+	overflow: hidden;
+}
+
+.banner img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.identity {
+	/* two columns: identity content on the left, the flag stack pinned right.
+	   The flags live in their own column so nothing below them shifts. */
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	column-gap: 12px;
+	padding: 0 18px 14px;
+}
+
+.identity > .pfp-wrap { grid-column: 1; grid-row: 1; }
+.identity > .names { grid-column: 1; grid-row: 2; }
+.identity > .badges { grid-column: 1; grid-row: 3; }
+
+/* vertical flag stack — United States over Bangladesh */
+.flags {
+	grid-column: 2;
+	grid-row: 1 / span 3;
+	align-self: start;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.flag {
+	display: block;
+	width: 26px;
+	aspect-ratio: 3 / 2;
+	border-radius: 3.5px;
+	border: 1px solid rgba(22, 34, 44, 0.14);
+	box-shadow: 0 1px 2px -1px rgba(16, 38, 58, 0.4);
+	background: #fff;
+}
+
+.flag img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 2.5px;
+}
+
+.pfp-wrap {
+	position: relative;
+	width: 92px;
+	height: 92px;
+	margin-top: -44px;
+}
+
+.pfp {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	display: block;
+	object-fit: cover;
+	background: #dfeaf4;
+	border: 4px solid #f8fbfe;
+	box-shadow: 0 6px 18px -8px rgba(16, 38, 58, 0.55);
+}
+
+/* status mark — no bubble any more: the outlined "?" sits straight on the
+   photo, with a drop shadow so it still reads against a bright avatar.
+   NB: scoped selector — bare `.status` loses the `position` battle to
+   `.tooltip { position: relative }` below, which drops the mark into
+   normal flow under the avatar. */
+.pfp-wrap > .status {
+	position: absolute;
+	right: 6px;
+	bottom: 6px;
+	width: 26px;
+	height: 26px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: default;
+	filter: drop-shadow(0 1px 2px rgba(10, 24, 38, 0.45));
+}
+
+.status-image {
+	width: 16px;
+	height: 16px;
+	display: block;
+	object-fit: contain;
+}
+
+.status-glyph {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	height: 100%;
+}
+
+.status-glyph img {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+/* tooltips */
+.tooltip {
+	position: relative;
+}
+
+.tooltip::after {
+	content: attr(aria-label);
+	position: absolute;
+	bottom: calc(100% + 8px);
+	left: 50%;
+	transform: translateX(-50%) translateY(3px);
+	width: max-content;
+	max-width: 190px;
+	padding: 6px 9px;
+	border-radius: 7px;
+	background: #111214;
+	color: #fff;
+	font-size: 11px;
+	line-height: 1.35;
+	text-align: center;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.16s ease, transform 0.16s ease;
+	z-index: 5;
+}
+
+.tooltip:hover::after,
+.tooltip:focus-visible::after {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
+.names {
+	margin-top: 10px;
+}
+
+.display-name {
+	margin: 0;
+	font-size: 24px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	line-height: 1.15;
+}
+
+.handle {
+	display: inline-block;
+	margin: 2px 0 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--ink-soft);
+	cursor: pointer;
+}
+
+.handle:hover {
+	color: #0b74c4;
+}
+
+.handle.clicked::after {
+	content: "copied!";
+	margin-left: 6px;
+	font-size: 11px;
+	font-weight: 700;
+	color: #1a9a57;
+}
+
+.badges {
+	margin-top: 12px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 11px;
+}
+
+/* thin line icons: one ink, no tiles, quiet until hovered */
+.badges a {
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	opacity: 0.62;
+	transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.badges a:hover {
+	opacity: 1;
+	transform: translateY(-1px);
+}
+
+.badges img {
+	width: 24px;
+	height: 24px;
+	display: block;
+}
+
+/* ───────────── contributions ───────────── */
+
+.contrib-card {
+	padding: 14px 16px 12px;
+	/* fills whatever height the profile card leaves, so its bottom edge
+	   lines up with the right-hand card */
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	/* dark frosted glass */
+	background: linear-gradient(
+		180deg,
+		rgba(26, 40, 55, 0.78) 0%,
+		rgba(12, 21, 31, 0.84) 100%
+	);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.12),
+		0 22px 44px -26px rgba(0, 0, 0, 0.8);
+	-webkit-backdrop-filter: blur(18px) saturate(1.2);
+	backdrop-filter: blur(18px) saturate(1.2);
+	color: #e8f0f7;
+}
+
+/* light type on the dark card */
+.contrib-card .card-title {
+	color: rgba(226, 238, 248, 0.58);
+}
+
+.contrib-card .contrib-title {
+	color: #eaf2f9;
+}
+
+.contrib-card .contrib-title:hover {
+	color: #7fc7ff;
+}
+
+.contrib-card .contrib-meta {
+	color: rgba(204, 221, 236, 0.5);
+}
+
+.contrib-card .contrib-meta .repo {
+	color: rgba(213, 229, 243, 0.72);
+}
+
+.contrib-card .contrib-meta .sha {
+	color: rgba(188, 208, 226, 0.55);
+}
+
+.contrib-card .kind-commit {
+	background: rgba(52, 199, 123, 0.16);
+	color: #6fe3a6;
+}
+
+.contrib-card .kind-pr {
+	background: rgba(150, 120, 255, 0.18);
+	color: #bda6ff;
+}
+
+.contrib-card .contrib-more {
+	color: rgba(226, 238, 248, 0.78);
+}
+
+.contrib-card .contrib-more:hover {
+	color: #ffffff;
+}
+
+.contrib-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.contrib {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+}
+
+.kind {
+	flex: 0 0 auto;
+	margin-top: 1px;
+	padding: 2px 7px;
+	border-radius: 999px;
+	font-size: 9.5px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	line-height: 1.5;
+}
+
+.kind-commit {
+	background: rgba(26, 154, 87, 0.12);
+	color: #137a45;
+}
+
+.kind-pr {
+	background: rgba(138, 94, 255, 0.14);
+	color: #6c3fd6;
+}
+
+.contrib-body {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.contrib-title {
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--ink);
+	text-decoration: none;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+.contrib-title:hover {
+	color: #0b74c4;
+	text-decoration: underline;
+}
+
+.contrib-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	font-size: 10.5px;
+	color: var(--ink-faint);
+}
+
+.contrib-meta .repo {
+	color: var(--ink-soft);
+}
+
+.contrib-meta .sha {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 10.5px;
+}
+
+.contrib-meta .when::before {
+	content: "·";
+	margin-right: 6px;
+}
+
+.contrib-more {
+	margin-top: auto;
+	padding-top: 12px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--ink-soft);
+	text-decoration: none;
+	align-self: flex-start;
+}
+
+.contrib-more svg {
+	width: 14px;
+	height: 14px;
+	transition: transform 0.16s ease;
+}
+
+.contrib-more:hover {
+	color: #0b74c4;
+}
+
+.contrib-more:hover svg {
+	transform: translateX(3px);
+}
+
+/* ───────────── right card ───────────── */
+
+.main-card {
+	padding: 18px 22px 16px;
+	/* stretches to match the left column's height; the leftover space is
+	   shared between sections rather than dumped in one gap */
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+/* a section whose content fits beside its label: label left, group right */
+.block-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 18px;
+}
+
+.block-row .card-title {
+	margin: 0;
+}
+
+/* socials sit dead centre of the card: the title keeps its own column on the
+   left, the icons take the middle column, and a matching empty column on the
+   right balances the grid so the middle really is the middle */
+.block-row.find-me {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	column-gap: 18px;
+}
+
+.find-me .card-title {
+	grid-column: 1;
+}
+
+.find-me .socials {
+	grid-column: 2;
+	justify-self: center;
+}
+
+.block + .block {
+	margin: 0;
+}
+
+/* stack */
+.stack {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	flex: 0 0 auto;
+}
+
+.chip {
+	position: relative;
+	width: 46px;
+	height: 34px;
+	display: grid;
+	place-items: center;
+	border-radius: 10px;
+	background: linear-gradient(180deg, var(--sheen-top), var(--sheen-bottom));
+	border: 1px solid rgba(22, 34, 44, 0.08);
+	box-shadow:
+		0 4px 10px -7px rgba(16, 38, 58, 0.5),
+		inset 0 1px 0 #fff;
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.chip:hover {
+	transform: translateY(-2px);
+	box-shadow:
+		0 9px 16px -9px rgba(16, 38, 58, 0.55),
+		inset 0 1px 0 #fff;
+}
+
+.icon {
+	display: block;
+	width: 19px;
+	height: 19px;
+	background-color: var(--brand, #555);
+	transition: background-color 0.16s ease;
+	-webkit-mask-image: var(--i);
+	mask-image: var(--i);
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+}
+
+/* fanned HTML / CSS / JS cluster */
+.cluster {
+	position: relative;
+	width: 116px;
+	height: 46px;
+	flex: 0 0 auto;
+}
+
+.cluster .chip {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transition: transform 0.2s ease;
+}
+
+.cluster .css {
+	transform: translate(-50%, -50%) translateX(-27px) rotate(-12deg) scale(0.84);
+	z-index: 1;
+}
+
+.cluster .js {
+	transform: translate(-50%, -50%) translateX(27px) rotate(12deg) scale(0.84);
+	z-index: 1;
+}
+
+.cluster .front {
+	transform: translate(-50%, -50%);
+	z-index: 3;
+	box-shadow:
+		0 0 0 3px #fbfdff,
+		0 8px 16px -10px rgba(16, 38, 58, 0.7);
+}
+
+.cluster:hover .css {
+	transform: translate(-50%, -50%) translateX(-31px) rotate(-15deg) scale(0.9);
+}
+
+.cluster:hover .js {
+	transform: translate(-50%, -50%) translateX(31px) rotate(15deg) scale(0.9);
+}
+
+.cluster:hover .front {
+	transform: translate(-50%, -50%) scale(1.04);
+}
+
+/* icon sources + brand colours */
+.t-rust {
+	--brand: #4e6678;
+	--brand-on: #b0642c;
+	--i: url("../public/icons/tech/rust.svg");
+}
+.t-python {
+	--brand: #4e6678;
+	--brand-on: #3776ab;
+	--i: url("../public/icons/tech/python.svg");
+}
+.t-vite {
+	--brand: #4e6678;
+	--brand-on: #646cff;
+	--i: url("../public/icons/tech/vite.svg");
+}
+.t-html {
+	--brand: #4e6678;
+	--brand-on: #e34f26;
+	--i: url("../public/icons/tech/html5.svg");
+}
+.t-css {
+	--brand: #4e6678;
+	--brand-on: #1572b6;
+	--i: url("../public/icons/tech/css.svg");
+}
+.t-js {
+	--brand: #4e6678;
+	--brand-on: #d9a800;
+	--i: url("../public/icons/tech/javascript.svg");
+}
+.t-node {
+	--brand: #4e6678;
+	--brand-on: #4c9b43;
+	--i: url("../public/icons/tech/nodedotjs.svg");
+}
+
+/* socials — round, icon only (handles live in the hover tooltip) */
+.socials {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex: 0 0 auto;
+}
+
+.social {
+	position: relative;
+	width: 46px;
+	height: 46px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: linear-gradient(180deg, var(--sheen-top), var(--sheen-bottom));
+	border: 1px solid rgba(22, 34, 44, 0.08);
+	box-shadow: 0 4px 10px -7px rgba(16, 38, 58, 0.5);
+	text-decoration: none;
+	color: inherit;
+	transition:
+		transform 0.18s ease,
+		box-shadow 0.18s ease,
+		border-color 0.18s ease;
+}
+
+.social:hover {
+	transform: translateY(-2px);
+	border-color: rgba(22, 34, 44, 0.14);
+	box-shadow: 0 9px 16px -9px rgba(16, 38, 58, 0.55);
+}
+
+.social .icon {
+	width: 20px;
+	height: 20px;
+}
+
+.s-github {
+	--brand: #4e6678;
+	--brand-on: #1b1f24;
+	--i: url("../public/icons/social/github.svg");
+}
+.s-instagram {
+	--brand: #4e6678;
+	--brand-on: #c13584;
+	--i: url("../public/icons/social/instagram.svg");
+}
+.s-discord {
+	--brand: #4e6678;
+	--brand-on: #5865f2;
+	--i: url("../public/icons/social/discord.svg");
+}
+
+/* one ink at rest, brand colour on hover */
+.chip:hover .icon,
+.social:hover .icon {
+	background-color: var(--brand-on);
+}
+
+/* about */
+.lorem,
+.contrib-title,
+.powered {
+	overflow-wrap: anywhere;
+}
+
+.lorem {
+	margin: 0;
+	font-size: 13.5px;
+	line-height: 1.65;
+	color: var(--ink-soft);
+}
+
+.lorem + .lorem {
+	margin-top: 9px;
+}
+
+/* the unicode flourish that closes the about paragraph */
+.lorem.about-flair {
+	margin-top: 15px;
+	text-align: center;
+	letter-spacing: 0.16em;
+	font-size: 13px;
+	opacity: 0.9;
+}
+
+/* footer */
+.footer {
+	padding-top: 2px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	text-align: center;
+}
+
+.powered {
+	margin: 0;
+	font-size: 12.5px;
+	color: var(--ink-faint);
+}
+
+.powered a {
+	color: var(--ink);
+	font-weight: 700;
+	text-decoration: none;
+	border-bottom: 1.5px dashed rgba(22, 34, 44, 0.3);
+}
+
+.powered a:hover {
+	color: #0b74c4;
+	border-bottom-color: currentColor;
+}
+
+.not-really {
+	font-size: 11px;
+	font-style: italic;
+	opacity: 0.75;
+}
+
+.face {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	color: var(--ink-soft);
+	user-select: none;
+}
+
+/* ───────────── responsive ───────────── */
+
+@media (max-width: 900px) {
+	body {
+		padding: 20px 14px;
+		align-items: flex-start;
+	}
+
+	.layout {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: 520px;
+	}
+
+	/* stacked, so the two cards no longer need to match heights */
+	.contrib-card,
+	.main-card {
+		flex: 0 0 auto;
+	}
+}
+
+@media (max-width: 640px) {
+	body::before {
+		background-image: radial-gradient(
+				120% 92% at 50% 34%,
+				rgba(9, 20, 32, 0.2) 0%,
+				rgba(9, 20, 32, 0.62) 100%
+			),
+			url("../public/bg-mobile-1080.webp");
+		/* a touch above centre: her face sits high in the crop */
+		background-position: center 38%, center 38%;
+	}
+
+	.main-card {
+		padding: 18px;
+	}
+
+	.cluster {
+		width: 102px;
+	}
+
+	.cluster .css {
+		transform: translate(-50%, -50%) translateX(-23px) rotate(-12deg) scale(0.84);
+	}
+
+	.cluster .js {
+		transform: translate(-50%, -50%) translateX(23px) rotate(12deg) scale(0.84);
+	}
+
+	/* the stack row wants ~340px of chips; below that the label goes on
+	   its own line and the chips wrap under it */
+	.block-row:not(.find-me) {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 10px;
+	}
+
+	.stack {
+		flex: 1 1 auto;
+		min-width: 0;
+		width: 100%;
+	}
+
+	.badges {
+		gap: 9px;
+	}
+
+	.flags {
+		margin-top: 6px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+	}
+}
