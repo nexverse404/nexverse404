@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="24" height="16" role="img" aria-label="United States">
+	<rect width="24" height="16" fill="#ffffff"/>
+	<g fill="#b22234">
+		<rect y="0.0000" width="24" height="1.2308"/>
+		<rect y="2.4615" width="24" height="1.2308"/>
+		<rect y="4.9231" width="24" height="1.2308"/>
+		<rect y="7.3846" width="24" height="1.2308"/>
+		<rect y="9.8462" width="24" height="1.2308"/>
+		<rect y="12.3077" width="24" height="1.2308"/>
+		<rect y="14.7692" width="24" height="1.2308"/>
+	</g>
+	<rect width="9.6" height="8.6154" fill="#3c3b6e"/>
+	<g fill="none" stroke="#ffffff" stroke-width="0.8" stroke-linecap="round">
+		<path d="M0.86 0.86h.01"/><path d="M2.44 0.86h.01"/><path d="M4.01 0.86h.01"/><path d="M5.59 0.86h.01"/><path d="M7.16 0.86h.01"/><path d="M8.74 0.86h.01"/><path d="M1.65 2.58h.01"/><path d="M3.22 2.58h.01"/><path d="M4.80 2.58h.01"/><path d="M6.38 2.58h.01"/><path d="M7.95 2.58h.01"/><path d="M9.53 2.58h.01"/><path d="M0.86 4.30h.01"/><path d="M2.44 4.30h.01"/><path d="M4.01 4.30h.01"/><path d="M5.59 4.30h.01"/><path d="M7.16 4.30h.01"/><path d="M8.74 4.30h.01"/><path d="M1.65 6.02h.01"/><path d="M3.22 6.02h.01"/><path d="M4.80 6.02h.01"/><path d="M6.38 6.02h.01"/><path d="M7.95 6.02h.01"/><path d="M9.53 6.02h.01"/><path d="M0.86 7.74h.01"/><path d="M2.44 7.74h.01"/><path d="M4.01 7.74h.01"/><path d="M5.59 7.74h.01"/><path d="M7.16 7.74h.01"/><path d="M8.74 7.74h.01"/>
+	</g>
+</svg>

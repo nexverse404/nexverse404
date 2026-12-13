@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Status unknown">
+	<!-- bubble letter: dark outline underneath, light fill on top -->
+	<g fill="none" stroke="#4e6678" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M8 9.6A4 4 0 1 1 16 9.6C16 11.6 12 12.2 12 13.2"/>
+	</g>
+	<circle cx="12" cy="20" r="2.7" fill="#4e6678"/>
+	<g fill="none" stroke="#f5faff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M8 9.6A4 4 0 1 1 16 9.6C16 11.6 12 12.2 12 13.2"/>
+	</g>
+	<circle cx="12" cy="20" r="1.6" fill="#f5faff"/>
+</svg>
