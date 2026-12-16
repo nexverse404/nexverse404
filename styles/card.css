@@ -917,3 +917,254 @@ body::before {
 		transition: none !important;
 	}
 }
+
+/* ───────────── phones & tablets ─────────────
+   Ordered widest-first so each narrower screen only overrides what it
+   needs. Everything here is spacing and type: no component changes. */
+
+/* small laptops and tablets in landscape: the fixed 336px rail eats too
+   much of the row, so it gives way to the content column */
+@media (min-width: 901px) and (max-width: 1080px) {
+	.layout {
+		grid-template-columns: 300px minmax(0, 1fr);
+		gap: 14px;
+	}
+
+	.main-card {
+		padding: 16px 18px 14px;
+	}
+
+	.identity {
+		padding: 0 16px 12px;
+	}
+}
+
+/* tablets in portrait (768 / 810 / 834 / 744) — stacked, but the column can
+   breathe wider than a phone card */
+@media (max-width: 900px) {
+	.layout {
+		max-width: 560px;
+		gap: 16px;
+	}
+}
+
+/* phones */
+@media (max-width: 640px) {
+	body {
+		padding: 14px 12px;
+		padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+			max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+	}
+
+	.layout {
+		max-width: 100%;
+		gap: 14px;
+	}
+
+	.banner {
+		height: 74px;
+	}
+
+	.identity {
+		padding: 0 14px 12px;
+		column-gap: 10px;
+	}
+
+	.pfp-wrap {
+		width: 84px;
+		height: 84px;
+		margin-top: -41px;
+	}
+
+	.pfp-wrap > .status {
+		right: 4px;
+		bottom: 4px;
+		width: 24px;
+		height: 24px;
+	}
+
+	.status-image {
+		width: 15px;
+		height: 15px;
+	}
+
+	.display-name {
+		font-size: 21px;
+	}
+
+	.handle {
+		font-size: 13px;
+	}
+
+	.card-title {
+		font-size: 10.5px;
+	}
+
+	.main-card {
+		padding: 16px 15px 14px;
+	}
+
+	.contrib-card {
+		padding: 13px 14px 11px;
+	}
+
+	/* 13.5px body copy is mean on a phone screen */
+	.lorem {
+		font-size: 14px;
+		line-height: 1.62;
+	}
+
+	.contrib-title {
+		font-size: 12.5px;
+	}
+
+	/* the flag tooltip would hang off the right edge of a phone screen */
+	.flags .tooltip::after,
+	.flags .tooltip:hover::after,
+	.flags .tooltip:focus-visible::after {
+		left: auto;
+		right: 0;
+		transform: translateY(0);
+	}
+
+	.socials {
+		gap: 10px;
+	}
+
+	.social {
+		width: 44px;
+		height: 44px;
+	}
+
+	.social .icon {
+		width: 19px;
+		height: 19px;
+	}
+
+	.powered {
+		font-size: 12px;
+	}
+
+	/* The phone wallpaper is soft-baked (r=9 at 1080px), so the cards do not
+	   need a backdrop-filter to look frosted — and skipping it avoids iOS
+	   rasterising blurred cards at 1x (fuzzy text) plus a repaint per scroll
+	   frame on Android. Near-opaque gradient keeps the glass read. */
+	.card {
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		background: linear-gradient(
+			180deg,
+			rgba(247, 251, 255, 0.96) 0%,
+			rgba(238, 247, 255, 0.95) 58%,
+			rgba(229, 241, 252, 0.94) 100%
+		);
+	}
+
+	.contrib-card {
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		background: linear-gradient(
+			180deg,
+			rgba(26, 40, 55, 0.95) 0%,
+			rgba(12, 21, 31, 0.97) 100%
+		);
+	}
+}
+
+/* small phones — 360 / 375 / 390 wide */
+@media (max-width: 400px) {
+	body {
+		padding: 12px 10px;
+		padding: max(12px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+			max(14px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+	}
+
+	.banner {
+		height: 66px;
+	}
+
+	.pfp-wrap {
+		width: 76px;
+		height: 76px;
+		margin-top: -38px;
+	}
+
+	.display-name {
+		font-size: 19.5px;
+	}
+
+	.main-card,
+	.contrib-card {
+		padding-left: 13px;
+		padding-right: 13px;
+	}
+
+	.socials {
+		gap: 8px;
+	}
+
+	.social {
+		width: 42px;
+		height: 42px;
+	}
+
+	.lorem {
+		font-size: 13.5px;
+	}
+}
+
+/* landscape phones: vertical space is the scarce one */
+@media (max-height: 520px) and (min-width: 641px) {
+	body {
+		padding-top: 10px;
+		padding-bottom: 10px;
+	}
+
+	.banner {
+		height: 62px;
+	}
+
+	.pfp-wrap {
+		width: 74px;
+		height: 74px;
+		margin-top: -34px;
+	}
+}
+
+/* ───────────── touch ───────────── */
+
+/* hover styles stick after a tap on touch screens — swap them for a press */
+@media (hover: none) {
+	.social:hover,
+	.chip:hover,
+	.badges a:hover,
+	.contrib-more:hover {
+		transform: none;
+	}
+
+	.social:active,
+	.chip:active {
+		transform: scale(0.94);
+	}
+
+	.badges a:active {
+		transform: scale(0.9);
+		opacity: 1;
+	}
+}
+
+@media (pointer: coarse) {
+	/* 24px icons, 30px hit boxes — the art stays the same size */
+	.badges {
+		gap: 8px;
+	}
+
+	.badges a {
+		width: 30px;
+		height: 30px;
+	}
+
+	.handle {
+		padding: 3px 0;
+	}
+}
