@@ -1,0 +1,496 @@
+/* ─────────────────────────────────────────────────────────────
+   The stray cat — main page animation (scripts/straycat.js)
+   The cat walks the page in, naps, baskets every card, writes
+   "Go Home...?" on the blank wall, then flies off.
+   Everything is pointer-events:none so the page stays usable.
+   ───────────────────────────────────────────────────────────── */
+
+/* cards wait in the basket until the script throws them out */
+html.cat-armed .card {
+	opacity: 0;
+}
+
+.stray {
+	position: fixed;
+	inset: 0;
+	z-index: 900;
+	pointer-events: none;
+	overflow: hidden;
+	opacity: 0;
+	transition: opacity 0.35s ease;
+}
+
+.stray.is-on {
+	opacity: 1;
+}
+
+/* the wall the cat leaves behind ------------------------------------ */
+
+.stray-veil {
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(120% 90% at 50% 0%, #fbfdff 0%, #eef5fb 55%, #e4eef8 100%);
+	opacity: 0;
+	transition: opacity 0.85s ease;
+}
+
+.stray-veil.is-on {
+	opacity: 1;
+}
+
+/* the cat ----------------------------------------------------------- */
+
+.stray-cat {
+	position: absolute;
+	left: -300px;
+	bottom: 3svh;
+	width: min(42vw, 250px);
+	transform-origin: bottom center;
+	transition:
+		left 1.15s cubic-bezier(0.22, 1, 0.3, 1),
+		bottom 0.85s cubic-bezier(0.22, 1, 0.3, 1),
+		transform 0.85s cubic-bezier(0.22, 1, 0.3, 1),
+		opacity 0.5s ease;
+}
+
+.stray-cat svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	filter: drop-shadow(0 20px 24px rgba(16, 38, 58, 0.26));
+}
+
+.stray-cat.is-walking {
+	left: 2vw;
+}
+
+.stray-cat.is-walking svg {
+	animation: stray-step 0.34s ease-in-out infinite;
+}
+
+@keyframes stray-step {
+	0%,
+	100% {
+		transform: translateY(0) rotate(-1.3deg);
+	}
+	50% {
+		transform: translateY(-8px) rotate(1.3deg);
+	}
+}
+
+.stray-cat.is-sitting,
+.stray-cat.is-awake,
+.stray-cat.is-happy,
+.stray-cat.is-satisfied {
+	left: 1vw;
+}
+
+.stray-cat.is-sleeping svg {
+	animation: stray-breathe 3.6s ease-in-out infinite;
+}
+
+/* it sets the heavy basket down when it arrives */
+.stray-cat.is-sitting {
+	animation: stray-settle 0.42s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+@keyframes stray-settle {
+	0% {
+		transform: scale(1.02, 0.94);
+	}
+	55% {
+		transform: scale(0.99, 1.03);
+	}
+	100% {
+		transform: none;
+	}
+}
+
+/* and lurches with every card it throws out */
+.stray-cat.is-tossing {
+	animation: stray-toss 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes stray-toss {
+	0% {
+		transform: none;
+	}
+	40% {
+		transform: rotate(-3.2deg) translateY(-5px);
+	}
+	100% {
+		transform: none;
+	}
+}
+
+@keyframes stray-breathe {
+	0%,
+	100% {
+		transform: scaleY(1) translateY(0);
+	}
+	50% {
+		transform: scaleY(1.028) translateY(2px);
+	}
+}
+
+.stray-cat.is-awake svg {
+	animation: stray-yawn 0.55s cubic-bezier(0.3, 1.6, 0.4, 1) 1;
+}
+
+@keyframes stray-yawn {
+	0% {
+		transform: scale(1, 0.94);
+	}
+	55% {
+		transform: scale(1.02, 1.05) rotate(-1.5deg);
+	}
+	100% {
+		transform: none;
+	}
+}
+
+.stray-cat.is-scooping svg {
+	animation: stray-scoop 0.5s ease-in-out infinite;
+}
+
+@keyframes stray-scoop {
+	0%,
+	100% {
+		transform: rotate(-2.4deg) translateY(0);
+	}
+	50% {
+		transform: rotate(2.4deg) translateY(-4px);
+	}
+}
+
+.stray-cat.is-board {
+	left: 24vw;
+	bottom: 27svh;
+	transform: scale(0.66);
+}
+
+.stray-cat.is-gone {
+	opacity: 0;
+	transform: translate(52vw, -46svh) scale(0.3) rotate(10deg);
+	transition:
+		transform 1.9s cubic-bezier(0.45, 0, 0.7, 0.4),
+		opacity 1.5s ease 0.35s;
+}
+
+/* face states ------------------------------------------------------- */
+
+.stray .cy-eyes-shut,
+.stray .cy-mouth-smile {
+	opacity: 0;
+	transition: opacity 0.18s ease;
+}
+
+.stray .cy-eyes-open,
+.stray .cy-mouth-neutral {
+	opacity: 1;
+	transition: opacity 0.18s ease;
+}
+
+.stray-cat.is-sleeping .cy-eyes-open,
+.stray-cat.is-happy .cy-eyes-open {
+	opacity: 0;
+}
+
+.stray-cat.is-sleeping .cy-eyes-shut {
+	opacity: 1;
+}
+
+.stray-cat.is-happy .cy-mouth-neutral {
+	opacity: 0;
+}
+
+.stray-cat.is-happy .cy-mouth-smile {
+	opacity: 1;
+}
+
+.stray-cat .cy-tail {
+	transform-origin: 50px 172px;
+	animation: stray-tail 2.8s ease-in-out infinite;
+}
+
+@keyframes stray-tail {
+	0%,
+	100% {
+		transform: rotate(-4deg);
+	}
+	50% {
+		transform: rotate(6deg);
+	}
+}
+
+/* zzz --------------------------------------------------------------- */
+
+.stray-zzz {
+	position: absolute;
+	left: 60%;
+	top: 2%;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.stray-zzz.is-on {
+	opacity: 1;
+}
+
+.stray-zzz i {
+	display: block;
+	font-style: normal;
+	font-weight: 800;
+	font-size: clamp(11px, 1.7vw, 16px);
+	color: #4e6678;
+	opacity: 0;
+	animation: stray-zzz 2.7s ease-in-out infinite;
+}
+
+.stray-zzz i:nth-child(2) {
+	margin-left: 9px;
+	animation-delay: 0.55s;
+}
+
+.stray-zzz i:nth-child(3) {
+	margin-left: 18px;
+	animation-delay: 1.1s;
+}
+
+@keyframes stray-zzz {
+	0% {
+		opacity: 0;
+		transform: translateY(4px) scale(0.85);
+	}
+	30% {
+		opacity: 0.9;
+	}
+	100% {
+		opacity: 0;
+		transform: translateY(-26px) scale(1.1);
+	}
+}
+
+/* "heiya!" ---------------------------------------------------------- */
+
+.stray-say {
+	position: absolute;
+	left: 54%;
+	top: -15%;
+	padding: 6px 13px 7px;
+	white-space: nowrap;
+	background: #ffffff;
+	border: 2.5px solid #4e6678;
+	border-radius: 15px;
+	color: #2c3f52;
+	font-family: "Comic Sans MS", "Chalkboard SE", "Segoe Print", "Bradley Hand", cursive;
+	font-size: clamp(11px, 1.7vw, 16px);
+	font-weight: 700;
+	opacity: 0;
+	transform: translateY(8px) scale(0.82);
+	transform-origin: 20% 100%;
+	transition:
+		opacity 0.22s ease,
+		transform 0.32s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.stray-say.is-on {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+}
+
+.stray-say::after {
+	content: "";
+	position: absolute;
+	left: 17px;
+	bottom: -8px;
+	width: 11px;
+	height: 11px;
+	background: #ffffff;
+	border-right: 2.5px solid #4e6678;
+	border-bottom: 2.5px solid #4e6678;
+	transform: rotate(45deg);
+}
+
+/* the handwriting --------------------------------------------------- */
+
+.stray-write {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	padding: 0 7vw;
+	opacity: 0;
+	transition: opacity 0.6s ease;
+}
+
+.stray-write.is-on {
+	opacity: 1;
+}
+
+.stray-line {
+	margin: 0;
+	text-align: center;
+	color: #2c3f52;
+	font-family: "Comic Sans MS", "Chalkboard SE", "Segoe Print", "Bradley Hand", cursive;
+	font-size: clamp(27px, 7.4vw, 78px);
+	font-weight: 700;
+	line-height: 1.15;
+	letter-spacing: 0.01em;
+	text-shadow: 0 1px 0 #ffffff;
+}
+
+.stray-text {
+	white-space: pre-wrap;
+}
+
+.stray-caret {
+	display: inline-block;
+	width: 3px;
+	height: 0.92em;
+	margin-left: 5px;
+	vertical-align: -0.1em;
+	background: #4e6678;
+	border-radius: 2px;
+	animation: stray-caret 1s steps(2, end) infinite;
+}
+
+@keyframes stray-caret {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0;
+	}
+}
+
+.stray-write.is-finished .stray-caret {
+	animation: none;
+	opacity: 0;
+	transition: opacity 0.45s ease;
+}
+
+/* the plane --------------------------------------------------------- */
+
+.stray-plane {
+	position: absolute;
+	left: 112vw;
+	bottom: 20svh;
+	width: min(38vw, 232px);
+	opacity: 0;
+	transition:
+		left 1.55s cubic-bezier(0.24, 0.9, 0.3, 1),
+		bottom 1.55s cubic-bezier(0.24, 0.9, 0.3, 1),
+		transform 1.55s ease,
+		opacity 0.45s ease;
+}
+
+.stray-plane svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	filter: drop-shadow(0 16px 22px rgba(16, 38, 58, 0.2));
+}
+
+.stray-plane.is-arriving {
+	left: 17vw;
+	bottom: 25svh;
+	opacity: 1;
+}
+
+.stray-plane.is-board {
+	bottom: 26svh;
+	transform: translateY(6px);
+}
+
+.stray-plane.is-leaving {
+	left: 118vw;
+	bottom: 84svh;
+	opacity: 1;
+	transform: rotate(-13deg);
+	transition-duration: 2.1s;
+}
+
+.stray-plane.is-off {
+	left: 118vw;
+	bottom: 84svh;
+	opacity: 0;
+}
+
+/* ── small screens ─────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+	.stray-cat {
+		width: min(34vw, 190px);
+	}
+}
+
+@media (max-width: 640px) {
+	.stray-cat {
+		width: min(52vw, 190px);
+		bottom: 2svh;
+	}
+	.stray-cat.is-walking {
+		left: 1vw;
+	}
+	.stray-cat.is-board {
+		left: 30vw;
+		bottom: 30svh;
+	}
+	.stray-plane {
+		width: min(46vw, 190px);
+	}
+	.stray-plane.is-arriving {
+		left: 20vw;
+	}
+	.stray-say {
+		left: 46%;
+		top: -12%;
+	}
+}
+
+@media (max-width: 400px) {
+	.stray-cat {
+		width: min(58vw, 160px);
+	}
+	.stray-plane {
+		width: min(44vw, 150px);
+	}
+	.stray-line {
+		font-size: clamp(24px, 8vw, 40px);
+	}
+}
+
+@media (max-height: 560px) {
+	.stray-cat {
+		width: min(30vw, 168px);
+	}
+	.stray-cat.is-board {
+		bottom: 34svh;
+	}
+	.stray-plane {
+		width: min(26vw, 160px);
+		bottom: 32svh;
+	}
+	.stray-plane.is-arriving {
+		bottom: 36svh;
+	}
+	.stray-line {
+		font-size: clamp(22px, 4.4vw, 44px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stray svg {
+		animation: none !important;
+	}
+	.stray-cat,
+	.stray-plane,
+	.stray-veil,
+	.stray-write,
+	.stray-say {
+		transition-duration: 0.3s !important;
+	}
+}

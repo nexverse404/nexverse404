@@ -26,6 +26,18 @@
 	<link rel="preload" as="image" href="./public/bg-1920.webp" media="(min-width: 641px)" />
 	<link rel="preload" as="image" href="./public/bg-mobile-1080.webp" media="(max-width: 640px)" />
 	<link rel="stylesheet" href="./styles/card.css" />
+	<link rel="stylesheet" href="./styles/straycat.css" />
+	<script>
+		/* the cat's cards are hidden from the first frame; straycat.js takes over */
+		(function () {
+			if (/[?&]cat=0(&|$)/.test(location.search)) return;
+			var d = document.documentElement;
+			d.classList.add("cat-armed");
+			setTimeout(function () {
+				d.classList.remove("cat-armed");
+			}, 2500);
+		})();
+	</script>
 	</head>
 	<body>
 		<main class="layout">
@@ -266,5 +278,6 @@
 		<script defer src="./scripts/clipboard.js"></script>
 		<script defer src="./scripts/presence.js"></script>
 		<script defer src="./scripts/github.js"></script>
+	<script src="./scripts/straycat.js" defer></script>
 	</body>
 </html>
